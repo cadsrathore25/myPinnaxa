@@ -1,0 +1,67 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  password  String
+  name      String
+  role      Role     @default(EXECUTIVE)
+  createdAt DateTime @default(now())
+}
+
+enum Role {
+  ADMIN
+  PARTNER
+  MANAGER
+  EXECUTIVE
+}
+
+model Idea {
+  id          Int      @id @default(autoincrement())
+  title       String
+  category    String
+  description String
+  roi         Float
+  status      String   @default("Backlog")
+  createdAt   DateTime @default(now())
+}
+
+model Project {
+  id          Int      @id @default(autoincrement())
+  name        String
+  description String
+  budget      Float
+  status      String   @default("Active")
+  createdAt   DateTime @default(now())
+}
+
+model Shipment {
+  id            Int      @id @default(autoincrement())
+  product       String
+  quantity      Int
+  containerSize String
+  fobPrice      Float
+  cifPrice      Float
+  buyer         String
+  country       String
+  status        String   @default("Pending")
+  eta           DateTime
+  createdAt     DateTime @default(now())
+}
+
+model Partner {
+  id          Int      @id @default(autoincrement())
+  name        String
+  country     String
+  creditLimit Float
+  balance     Float
+  rating      Int
+  createdAt   DateTime @default(now())
+}

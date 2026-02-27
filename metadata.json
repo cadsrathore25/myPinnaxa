@@ -1,0 +1,9 @@
+{
+  "name": "myPinnaaxa",
+  "description": "The unified operating system for Pinnaxa Industries. From idea incubation to global execution, logistics, and profitability analysis.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ]
+}
